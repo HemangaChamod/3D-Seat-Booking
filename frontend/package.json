@@ -1,0 +1,26 @@
+{
+  "name": "cinema-seat-booking-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync-assets": "node scripts/sync-model-assets.mjs",
+    "predev": "npm run sync-assets",
+    "dev": "next dev",
+    "prebuild": "npm run sync-assets",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@react-three/drei": "latest",
+    "@react-three/fiber": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "three": "latest"
+  },
+  "devDependencies": {
+    "eslint": "latest",
+    "eslint-config-next": "latest"
+  }
+}
