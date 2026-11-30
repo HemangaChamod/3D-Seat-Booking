@@ -18,14 +18,6 @@ An interactive web prototype for exploring a 3D cinema auditorium and selecting 
 - React Three Fiber and Drei
 - Blender and glTF/GLB
 
-## Run locally
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
 ## Main project folders
 
 - `frontend/` — Next.js application
