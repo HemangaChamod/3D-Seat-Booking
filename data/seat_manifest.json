@@ -1,0 +1,2579 @@
+{
+  "schema_version": 1,
+  "project": "Original 3D Cinema Auditorium Prototype",
+  "prototype_notice": "Dimensions and aisle positions are assumptions for review, not real venue measurements.",
+  "seat_count": 110,
+  "rows": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "seats_per_row": 11,
+  "seat_banks": [
+    4,
+    3,
+    4
+  ],
+  "units": "metres",
+  "coordinate_system": {
+    "manifest": "Blender right-handed: +X right, +Y toward the rear wall, +Z up. Seats view generally toward -Y.",
+    "glb": "glTF 2.0 right-handed, +Y up. Blender's exporter performs the axis conversion."
+  },
+  "state_material_guidance": {
+    "selectable_node_suffix": "_Selectable",
+    "default_material": "MAT_Seat_Available",
+    "supported_future_states": [
+      "available",
+      "selected",
+      "held",
+      "booked",
+      "blocked"
+    ],
+    "note": "Clone or replace the material on each selectable node at runtime; seats are not permanently coloured as booked."
+  },
+  "screen_node": "Cinema_Screen_Surface",
+  "rear_wall_node": "Wall_Rear",
+  "aisle_nodes": [
+    "Aisle_1_Runner",
+    "Aisle_2_Runner"
+  ],
+  "seats": [
+    {
+      "id": "A-01",
+      "row": "A",
+      "number": 1,
+      "position": [
+        -7.05,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        -7.05,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.66269755,
+        -0.7200374,
+        0.20585924
+      ],
+      "selectable_node": "Seat_A-01_Selectable",
+      "shell_node": "Seat_A-01_Shell",
+      "view_anchor_node": "ViewAnchor_A-01"
+    },
+    {
+      "id": "A-02",
+      "row": "A",
+      "number": 2,
+      "position": [
+        -5.87,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        -5.87,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.59317565,
+        -0.77405888,
+        0.22130403
+      ],
+      "selectable_node": "Seat_A-02_Selectable",
+      "shell_node": "Seat_A-02_Shell",
+      "view_anchor_node": "ViewAnchor_A-02"
+    },
+    {
+      "id": "A-03",
+      "row": "A",
+      "number": 3,
+      "position": [
+        -4.69,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        -4.69,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.50730783,
+        -0.82856679,
+        0.23688789
+      ],
+      "selectable_node": "Seat_A-03_Selectable",
+      "shell_node": "Seat_A-03_Shell",
+      "view_anchor_node": "ViewAnchor_A-03"
+    },
+    {
+      "id": "A-04",
+      "row": "A",
+      "number": 4,
+      "position": [
+        -3.51,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        -3.51,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.40317723,
+        -0.87986833,
+        0.25155503
+      ],
+      "selectable_node": "Seat_A-04_Selectable",
+      "shell_node": "Seat_A-04_Shell",
+      "view_anchor_node": "ViewAnchor_A-04"
+    },
+    {
+      "id": "A-05",
+      "row": "A",
+      "number": 5,
+      "position": [
+        -1.18,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        -1.18,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.14651422,
+        -0.95110083,
+        0.27192047
+      ],
+      "selectable_node": "Seat_A-05_Selectable",
+      "shell_node": "Seat_A-05_Shell",
+      "view_anchor_node": "ViewAnchor_A-05"
+    },
+    {
+      "id": "A-06",
+      "row": "A",
+      "number": 6,
+      "position": [
+        0.0,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        0.0,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        0.0,
+        -0.96147656,
+        0.27488691
+      ],
+      "selectable_node": "Seat_A-06_Selectable",
+      "shell_node": "Seat_A-06_Shell",
+      "view_anchor_node": "ViewAnchor_A-06"
+    },
+    {
+      "id": "A-07",
+      "row": "A",
+      "number": 7,
+      "position": [
+        1.18,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        1.18,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        -0.14651422,
+        -0.95110083,
+        0.27192047
+      ],
+      "selectable_node": "Seat_A-07_Selectable",
+      "shell_node": "Seat_A-07_Shell",
+      "view_anchor_node": "ViewAnchor_A-07"
+    },
+    {
+      "id": "A-08",
+      "row": "A",
+      "number": 8,
+      "position": [
+        3.51,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        3.51,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        -0.40317723,
+        -0.87986833,
+        0.25155503
+      ],
+      "selectable_node": "Seat_A-08_Selectable",
+      "shell_node": "Seat_A-08_Shell",
+      "view_anchor_node": "ViewAnchor_A-08"
+    },
+    {
+      "id": "A-09",
+      "row": "A",
+      "number": 9,
+      "position": [
+        4.69,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        4.69,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        -0.50730783,
+        -0.82856679,
+        0.23688789
+      ],
+      "selectable_node": "Seat_A-09_Selectable",
+      "shell_node": "Seat_A-09_Shell",
+      "view_anchor_node": "ViewAnchor_A-09"
+    },
+    {
+      "id": "A-10",
+      "row": "A",
+      "number": 10,
+      "position": [
+        5.87,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        5.87,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        -0.59317565,
+        -0.77405888,
+        0.22130403
+      ],
+      "selectable_node": "Seat_A-10_Selectable",
+      "shell_node": "Seat_A-10_Shell",
+      "view_anchor_node": "ViewAnchor_A-10"
+    },
+    {
+      "id": "A-11",
+      "row": "A",
+      "number": 11,
+      "position": [
+        7.05,
+        6.4,
+        0.34
+      ],
+      "view_position": [
+        7.05,
+        6.28,
+        2.06
+      ],
+      "view_direction": [
+        -0.66269755,
+        -0.7200374,
+        0.20585924
+      ],
+      "selectable_node": "Seat_A-11_Selectable",
+      "shell_node": "Seat_A-11_Shell",
+      "view_anchor_node": "ViewAnchor_A-11"
+    },
+    {
+      "id": "B-01",
+      "row": "B",
+      "number": 1,
+      "position": [
+        -7.05,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        -7.05,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.59214956,
+        -0.79037267,
+        0.15706661
+      ],
+      "selectable_node": "Seat_B-01_Selectable",
+      "shell_node": "Seat_B-01_Shell",
+      "view_anchor_node": "ViewAnchor_B-01"
+    },
+    {
+      "id": "B-02",
+      "row": "B",
+      "number": 2,
+      "position": [
+        -5.87,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        -5.87,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.52190274,
+        -0.83664477,
+        0.16626202
+      ],
+      "selectable_node": "Seat_B-02_Selectable",
+      "shell_node": "Seat_B-02_Shell",
+      "view_anchor_node": "ViewAnchor_B-02"
+    },
+    {
+      "id": "B-03",
+      "row": "B",
+      "number": 3,
+      "position": [
+        -4.69,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        -4.69,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.4391796,
+        -0.88116843,
+        0.17510998
+      ],
+      "selectable_node": "Seat_B-03_Selectable",
+      "shell_node": "Seat_B-03_Shell",
+      "view_anchor_node": "ViewAnchor_B-03"
+    },
+    {
+      "id": "B-04",
+      "row": "B",
+      "number": 4,
+      "position": [
+        -3.51,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        -3.51,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.34358129,
+        -0.92111105,
+        0.18304756
+      ],
+      "selectable_node": "Seat_B-04_Selectable",
+      "shell_node": "Seat_B-04_Shell",
+      "view_anchor_node": "ViewAnchor_B-04"
+    },
+    {
+      "id": "B-05",
+      "row": "B",
+      "number": 5,
+      "position": [
+        -1.18,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        -1.18,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.12207357,
+        -0.97348505,
+        0.19345558
+      ],
+      "selectable_node": "Seat_B-05_Selectable",
+      "shell_node": "Seat_B-05_Shell",
+      "view_anchor_node": "ViewAnchor_B-05"
+    },
+    {
+      "id": "B-06",
+      "row": "B",
+      "number": 6,
+      "position": [
+        0.0,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        0.0,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        0.0,
+        -0.98082048,
+        0.19491331
+      ],
+      "selectable_node": "Seat_B-06_Selectable",
+      "shell_node": "Seat_B-06_Shell",
+      "view_anchor_node": "ViewAnchor_B-06"
+    },
+    {
+      "id": "B-07",
+      "row": "B",
+      "number": 7,
+      "position": [
+        1.18,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        1.18,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        -0.12207357,
+        -0.97348505,
+        0.19345558
+      ],
+      "selectable_node": "Seat_B-07_Selectable",
+      "shell_node": "Seat_B-07_Shell",
+      "view_anchor_node": "ViewAnchor_B-07"
+    },
+    {
+      "id": "B-08",
+      "row": "B",
+      "number": 8,
+      "position": [
+        3.51,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        3.51,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        -0.34358129,
+        -0.92111105,
+        0.18304756
+      ],
+      "selectable_node": "Seat_B-08_Selectable",
+      "shell_node": "Seat_B-08_Shell",
+      "view_anchor_node": "ViewAnchor_B-08"
+    },
+    {
+      "id": "B-09",
+      "row": "B",
+      "number": 9,
+      "position": [
+        4.69,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        4.69,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        -0.4391796,
+        -0.88116843,
+        0.17510998
+      ],
+      "selectable_node": "Seat_B-09_Selectable",
+      "shell_node": "Seat_B-09_Shell",
+      "view_anchor_node": "ViewAnchor_B-09"
+    },
+    {
+      "id": "B-10",
+      "row": "B",
+      "number": 10,
+      "position": [
+        5.87,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        5.87,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        -0.52190274,
+        -0.83664477,
+        0.16626202
+      ],
+      "selectable_node": "Seat_B-10_Selectable",
+      "shell_node": "Seat_B-10_Shell",
+      "view_anchor_node": "ViewAnchor_B-10"
+    },
+    {
+      "id": "B-11",
+      "row": "B",
+      "number": 11,
+      "position": [
+        7.05,
+        8.15,
+        0.66
+      ],
+      "view_position": [
+        7.05,
+        8.03,
+        2.38
+      ],
+      "view_direction": [
+        -0.59214956,
+        -0.79037267,
+        0.15706661
+      ],
+      "selectable_node": "Seat_B-11_Selectable",
+      "shell_node": "Seat_B-11_Shell",
+      "view_anchor_node": "ViewAnchor_B-11"
+    },
+    {
+      "id": "C-01",
+      "row": "C",
+      "number": 1,
+      "position": [
+        -7.05,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        -7.05,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.53043431,
+        -0.83966619,
+        0.1166203
+      ],
+      "selectable_node": "Seat_C-01_Selectable",
+      "shell_node": "Seat_C-01_Shell",
+      "view_anchor_node": "ViewAnchor_C-01"
+    },
+    {
+      "id": "C-02",
+      "row": "C",
+      "number": 2,
+      "position": [
+        -5.87,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        -5.87,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.46204001,
+        -0.87842703,
+        0.12200375
+      ],
+      "selectable_node": "Seat_C-02_Selectable",
+      "shell_node": "Seat_C-02_Shell",
+      "view_anchor_node": "ViewAnchor_C-02"
+    },
+    {
+      "id": "C-03",
+      "row": "C",
+      "number": 3,
+      "position": [
+        -4.69,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        -4.69,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.38429174,
+        -0.91443402,
+        0.12700473
+      ],
+      "selectable_node": "Seat_C-03_Selectable",
+      "shell_node": "Seat_C-03_Shell",
+      "view_anchor_node": "ViewAnchor_C-03"
+    },
+    {
+      "id": "C-04",
+      "row": "C",
+      "number": 4,
+      "position": [
+        -3.51,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        -3.51,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.29742751,
+        -0.94566691,
+        0.13134263
+      ],
+      "selectable_node": "Seat_C-04_Selectable",
+      "shell_node": "Seat_C-04_Shell",
+      "view_anchor_node": "ViewAnchor_C-04"
+    },
+    {
+      "id": "C-05",
+      "row": "C",
+      "number": 5,
+      "position": [
+        -1.18,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        -1.18,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.10415979,
+        -0.9851045,
+        0.13682006
+      ],
+      "selectable_node": "Seat_C-05_Selectable",
+      "shell_node": "Seat_C-05_Shell",
+      "view_anchor_node": "ViewAnchor_C-05"
+    },
+    {
+      "id": "C-06",
+      "row": "C",
+      "number": 6,
+      "position": [
+        0.0,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        0.0,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        0.0,
+        -0.99049228,
+        0.13756837
+      ],
+      "selectable_node": "Seat_C-06_Selectable",
+      "shell_node": "Seat_C-06_Shell",
+      "view_anchor_node": "ViewAnchor_C-06"
+    },
+    {
+      "id": "C-07",
+      "row": "C",
+      "number": 7,
+      "position": [
+        1.18,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        1.18,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        -0.10415979,
+        -0.9851045,
+        0.13682006
+      ],
+      "selectable_node": "Seat_C-07_Selectable",
+      "shell_node": "Seat_C-07_Shell",
+      "view_anchor_node": "ViewAnchor_C-07"
+    },
+    {
+      "id": "C-08",
+      "row": "C",
+      "number": 8,
+      "position": [
+        3.51,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        3.51,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        -0.29742751,
+        -0.94566691,
+        0.13134263
+      ],
+      "selectable_node": "Seat_C-08_Selectable",
+      "shell_node": "Seat_C-08_Shell",
+      "view_anchor_node": "ViewAnchor_C-08"
+    },
+    {
+      "id": "C-09",
+      "row": "C",
+      "number": 9,
+      "position": [
+        4.69,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        4.69,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        -0.38429174,
+        -0.91443402,
+        0.12700473
+      ],
+      "selectable_node": "Seat_C-09_Selectable",
+      "shell_node": "Seat_C-09_Shell",
+      "view_anchor_node": "ViewAnchor_C-09"
+    },
+    {
+      "id": "C-10",
+      "row": "C",
+      "number": 10,
+      "position": [
+        5.87,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        5.87,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        -0.46204001,
+        -0.87842703,
+        0.12200375
+      ],
+      "selectable_node": "Seat_C-10_Selectable",
+      "shell_node": "Seat_C-10_Shell",
+      "view_anchor_node": "ViewAnchor_C-10"
+    },
+    {
+      "id": "C-11",
+      "row": "C",
+      "number": 11,
+      "position": [
+        7.05,
+        9.9,
+        0.98
+      ],
+      "view_position": [
+        7.05,
+        9.78,
+        2.7
+      ],
+      "view_direction": [
+        -0.53043431,
+        -0.83966619,
+        0.1166203
+      ],
+      "selectable_node": "Seat_C-11_Selectable",
+      "shell_node": "Seat_C-11_Shell",
+      "view_anchor_node": "ViewAnchor_C-11"
+    },
+    {
+      "id": "D-01",
+      "row": "D",
+      "number": 1,
+      "position": [
+        -7.05,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        -7.05,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.47761387,
+        -0.87460917,
+        0.08332837
+      ],
+      "selectable_node": "Seat_D-01_Selectable",
+      "shell_node": "Seat_D-01_Shell",
+      "view_anchor_node": "ViewAnchor_D-01"
+    },
+    {
+      "id": "D-02",
+      "row": "D",
+      "number": 2,
+      "position": [
+        -5.87,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        -5.87,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.41236117,
+        -0.90691358,
+        0.08640618
+      ],
+      "selectable_node": "Seat_D-02_Selectable",
+      "shell_node": "Seat_D-02_Shell",
+      "view_anchor_node": "ViewAnchor_D-02"
+    },
+    {
+      "id": "D-03",
+      "row": "D",
+      "number": 3,
+      "position": [
+        -4.69,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        -4.69,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.34008992,
+        -0.93615365,
+        0.08919203
+      ],
+      "selectable_node": "Seat_D-03_Selectable",
+      "shell_node": "Seat_D-03_Shell",
+      "view_anchor_node": "ViewAnchor_D-03"
+    },
+    {
+      "id": "D-04",
+      "row": "D",
+      "number": 4,
+      "position": [
+        -3.51,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        -3.51,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.26125655,
+        -0.96091801,
+        0.09155145
+      ],
+      "selectable_node": "Seat_D-04_Selectable",
+      "shell_node": "Seat_D-04_Shell",
+      "view_anchor_node": "ViewAnchor_D-04"
+    },
+    {
+      "id": "D-05",
+      "row": "D",
+      "number": 5,
+      "position": [
+        -1.18,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        -1.18,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.09061564,
+        -0.99139655,
+        0.09445529
+      ],
+      "selectable_node": "Seat_D-05_Selectable",
+      "shell_node": "Seat_D-05_Shell",
+      "view_anchor_node": "ViewAnchor_D-05"
+    },
+    {
+      "id": "D-06",
+      "row": "D",
+      "number": 6,
+      "position": [
+        0.0,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        0.0,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        0.0,
+        -0.99549204,
+        0.09484548
+      ],
+      "selectable_node": "Seat_D-06_Selectable",
+      "shell_node": "Seat_D-06_Shell",
+      "view_anchor_node": "ViewAnchor_D-06"
+    },
+    {
+      "id": "D-07",
+      "row": "D",
+      "number": 7,
+      "position": [
+        1.18,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        1.18,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        -0.09061564,
+        -0.99139655,
+        0.09445529
+      ],
+      "selectable_node": "Seat_D-07_Selectable",
+      "shell_node": "Seat_D-07_Shell",
+      "view_anchor_node": "ViewAnchor_D-07"
+    },
+    {
+      "id": "D-08",
+      "row": "D",
+      "number": 8,
+      "position": [
+        3.51,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        3.51,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        -0.26125655,
+        -0.96091801,
+        0.09155145
+      ],
+      "selectable_node": "Seat_D-08_Selectable",
+      "shell_node": "Seat_D-08_Shell",
+      "view_anchor_node": "ViewAnchor_D-08"
+    },
+    {
+      "id": "D-09",
+      "row": "D",
+      "number": 9,
+      "position": [
+        4.69,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        4.69,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        -0.34008992,
+        -0.93615365,
+        0.08919203
+      ],
+      "selectable_node": "Seat_D-09_Selectable",
+      "shell_node": "Seat_D-09_Shell",
+      "view_anchor_node": "ViewAnchor_D-09"
+    },
+    {
+      "id": "D-10",
+      "row": "D",
+      "number": 10,
+      "position": [
+        5.87,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        5.87,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        -0.41236117,
+        -0.90691358,
+        0.08640618
+      ],
+      "selectable_node": "Seat_D-10_Selectable",
+      "shell_node": "Seat_D-10_Shell",
+      "view_anchor_node": "ViewAnchor_D-10"
+    },
+    {
+      "id": "D-11",
+      "row": "D",
+      "number": 11,
+      "position": [
+        7.05,
+        11.65,
+        1.3
+      ],
+      "view_position": [
+        7.05,
+        11.53,
+        3.02
+      ],
+      "view_direction": [
+        -0.47761387,
+        -0.87460917,
+        0.08332837
+      ],
+      "selectable_node": "Seat_D-11_Selectable",
+      "shell_node": "Seat_D-11_Shell",
+      "view_anchor_node": "ViewAnchor_D-11"
+    },
+    {
+      "id": "E-01",
+      "row": "E",
+      "number": 1,
+      "position": [
+        -7.05,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        -7.05,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.4327139,
+        -0.89979935,
+        0.05585385
+      ],
+      "selectable_node": "Seat_E-01_Selectable",
+      "shell_node": "Seat_E-01_Shell",
+      "view_anchor_node": "ViewAnchor_E-01"
+    },
+    {
+      "id": "E-02",
+      "row": "E",
+      "number": 2,
+      "position": [
+        -5.87,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        -5.87,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.37110254,
+        -0.92680806,
+        0.05753038
+      ],
+      "selectable_node": "Seat_E-02_Selectable",
+      "shell_node": "Seat_E-02_Shell",
+      "view_anchor_node": "ViewAnchor_E-02"
+    },
+    {
+      "id": "E-03",
+      "row": "E",
+      "number": 3,
+      "position": [
+        -4.69,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        -4.69,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.30417389,
+        -0.95078653,
+        0.05901882
+      ],
+      "selectable_node": "Seat_E-03_Selectable",
+      "shell_node": "Seat_E-03_Shell",
+      "view_anchor_node": "ViewAnchor_E-03"
+    },
+    {
+      "id": "E-04",
+      "row": "E",
+      "number": 4,
+      "position": [
+        -3.51,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        -3.51,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.23242292,
+        -0.9707464,
+        0.0602578
+      ],
+      "selectable_node": "Seat_E-04_Selectable",
+      "shell_node": "Seat_E-04_Shell",
+      "view_anchor_node": "ViewAnchor_E-04"
+    },
+    {
+      "id": "E-05",
+      "row": "E",
+      "number": 5,
+      "position": [
+        -1.18,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        -1.18,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.0800785,
+        -0.9948737,
+        0.06175547
+      ],
+      "selectable_node": "Seat_E-05_Selectable",
+      "shell_node": "Seat_E-05_Shell",
+      "view_anchor_node": "ViewAnchor_E-05"
+    },
+    {
+      "id": "E-06",
+      "row": "E",
+      "number": 6,
+      "position": [
+        0.0,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        0.0,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        0.0,
+        -0.998079,
+        0.06195443
+      ],
+      "selectable_node": "Seat_E-06_Selectable",
+      "shell_node": "Seat_E-06_Shell",
+      "view_anchor_node": "ViewAnchor_E-06"
+    },
+    {
+      "id": "E-07",
+      "row": "E",
+      "number": 7,
+      "position": [
+        1.18,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        1.18,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        -0.0800785,
+        -0.9948737,
+        0.06175547
+      ],
+      "selectable_node": "Seat_E-07_Selectable",
+      "shell_node": "Seat_E-07_Shell",
+      "view_anchor_node": "ViewAnchor_E-07"
+    },
+    {
+      "id": "E-08",
+      "row": "E",
+      "number": 8,
+      "position": [
+        3.51,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        3.51,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        -0.23242292,
+        -0.9707464,
+        0.0602578
+      ],
+      "selectable_node": "Seat_E-08_Selectable",
+      "shell_node": "Seat_E-08_Shell",
+      "view_anchor_node": "ViewAnchor_E-08"
+    },
+    {
+      "id": "E-09",
+      "row": "E",
+      "number": 9,
+      "position": [
+        4.69,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        4.69,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        -0.30417389,
+        -0.95078653,
+        0.05901882
+      ],
+      "selectable_node": "Seat_E-09_Selectable",
+      "shell_node": "Seat_E-09_Shell",
+      "view_anchor_node": "ViewAnchor_E-09"
+    },
+    {
+      "id": "E-10",
+      "row": "E",
+      "number": 10,
+      "position": [
+        5.87,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        5.87,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        -0.37110254,
+        -0.92680806,
+        0.05753038
+      ],
+      "selectable_node": "Seat_E-10_Selectable",
+      "shell_node": "Seat_E-10_Shell",
+      "view_anchor_node": "ViewAnchor_E-10"
+    },
+    {
+      "id": "E-11",
+      "row": "E",
+      "number": 11,
+      "position": [
+        7.05,
+        13.4,
+        1.62
+      ],
+      "view_position": [
+        7.05,
+        13.28,
+        3.34
+      ],
+      "view_direction": [
+        -0.4327139,
+        -0.89979935,
+        0.05585385
+      ],
+      "selectable_node": "Seat_E-11_Selectable",
+      "shell_node": "Seat_E-11_Shell",
+      "view_anchor_node": "ViewAnchor_E-11"
+    },
+    {
+      "id": "F-01",
+      "row": "F",
+      "number": 1,
+      "position": [
+        -7.05,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        -7.05,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.39451486,
+        -0.91829628,
+        0.03301613
+      ],
+      "selectable_node": "Seat_F-01_Selectable",
+      "shell_node": "Seat_F-01_Shell",
+      "view_anchor_node": "ViewAnchor_F-01"
+    },
+    {
+      "id": "F-02",
+      "row": "F",
+      "number": 2,
+      "position": [
+        -5.87,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        -5.87,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.33661607,
+        -0.94103402,
+        0.03383364
+      ],
+      "selectable_node": "Seat_F-02_Selectable",
+      "shell_node": "Seat_F-02_Shell",
+      "view_anchor_node": "ViewAnchor_F-02"
+    },
+    {
+      "id": "F-03",
+      "row": "F",
+      "number": 3,
+      "position": [
+        -4.69,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        -4.69,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.27463445,
+        -0.96092778,
+        0.03454889
+      ],
+      "selectable_node": "Seat_F-03_Selectable",
+      "shell_node": "Seat_F-03_Shell",
+      "view_anchor_node": "ViewAnchor_F-03"
+    },
+    {
+      "id": "F-04",
+      "row": "F",
+      "number": 4,
+      "position": [
+        -3.51,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        -3.51,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.20903367,
+        -0.97727704,
+        0.03513671
+      ],
+      "selectable_node": "Seat_F-04_Selectable",
+      "shell_node": "Seat_F-04_Shell",
+      "view_anchor_node": "ViewAnchor_F-04"
+    },
+    {
+      "id": "F-05",
+      "row": "F",
+      "number": 5,
+      "position": [
+        -1.18,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        -1.18,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.07167611,
+        -0.99678397,
+        0.03583805
+      ],
+      "selectable_node": "Seat_F-05_Selectable",
+      "shell_node": "Seat_F-05_Shell",
+      "view_anchor_node": "ViewAnchor_F-05"
+    },
+    {
+      "id": "F-06",
+      "row": "F",
+      "number": 6,
+      "position": [
+        0.0,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        0.0,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        0.0,
+        -0.9993543,
+        0.03593047
+      ],
+      "selectable_node": "Seat_F-06_Selectable",
+      "shell_node": "Seat_F-06_Shell",
+      "view_anchor_node": "ViewAnchor_F-06"
+    },
+    {
+      "id": "F-07",
+      "row": "F",
+      "number": 7,
+      "position": [
+        1.18,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        1.18,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        -0.07167611,
+        -0.99678397,
+        0.03583805
+      ],
+      "selectable_node": "Seat_F-07_Selectable",
+      "shell_node": "Seat_F-07_Shell",
+      "view_anchor_node": "ViewAnchor_F-07"
+    },
+    {
+      "id": "F-08",
+      "row": "F",
+      "number": 8,
+      "position": [
+        3.51,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        3.51,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        -0.20903367,
+        -0.97727704,
+        0.03513671
+      ],
+      "selectable_node": "Seat_F-08_Selectable",
+      "shell_node": "Seat_F-08_Shell",
+      "view_anchor_node": "ViewAnchor_F-08"
+    },
+    {
+      "id": "F-09",
+      "row": "F",
+      "number": 9,
+      "position": [
+        4.69,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        4.69,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        -0.27463445,
+        -0.96092778,
+        0.03454889
+      ],
+      "selectable_node": "Seat_F-09_Selectable",
+      "shell_node": "Seat_F-09_Shell",
+      "view_anchor_node": "ViewAnchor_F-09"
+    },
+    {
+      "id": "F-10",
+      "row": "F",
+      "number": 10,
+      "position": [
+        5.87,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        5.87,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        -0.33661607,
+        -0.94103402,
+        0.03383364
+      ],
+      "selectable_node": "Seat_F-10_Selectable",
+      "shell_node": "Seat_F-10_Shell",
+      "view_anchor_node": "ViewAnchor_F-10"
+    },
+    {
+      "id": "F-11",
+      "row": "F",
+      "number": 11,
+      "position": [
+        7.05,
+        15.15,
+        1.94
+      ],
+      "view_position": [
+        7.05,
+        15.03,
+        3.66
+      ],
+      "view_direction": [
+        -0.39451486,
+        -0.91829628,
+        0.03301613
+      ],
+      "selectable_node": "Seat_F-11_Selectable",
+      "shell_node": "Seat_F-11_Shell",
+      "view_anchor_node": "ViewAnchor_F-11"
+    },
+    {
+      "id": "G-01",
+      "row": "G",
+      "number": 1,
+      "position": [
+        -7.05,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        -7.05,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.36186647,
+        -0.93212694,
+        0.01385872
+      ],
+      "selectable_node": "Seat_G-01_Selectable",
+      "shell_node": "Seat_G-01_Shell",
+      "view_anchor_node": "ViewAnchor_G-01"
+    },
+    {
+      "id": "G-02",
+      "row": "G",
+      "number": 2,
+      "position": [
+        -5.87,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        -5.87,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.30753839,
+        -0.95143056,
+        0.01414572
+      ],
+      "selectable_node": "Seat_G-02_Selectable",
+      "shell_node": "Seat_G-02_Shell",
+      "view_anchor_node": "ViewAnchor_G-02"
+    },
+    {
+      "id": "G-03",
+      "row": "G",
+      "number": 3,
+      "position": [
+        -4.69,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        -4.69,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.2500295,
+        -0.96813124,
+        0.01439402
+      ],
+      "selectable_node": "Seat_G-03_Selectable",
+      "shell_node": "Seat_G-03_Shell",
+      "view_anchor_node": "ViewAnchor_G-03"
+    },
+    {
+      "id": "G-04",
+      "row": "G",
+      "number": 4,
+      "position": [
+        -3.51,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        -3.51,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.18974952,
+        -0.98172408,
+        0.01459612
+      ],
+      "selectable_node": "Seat_G-04_Selectable",
+      "shell_node": "Seat_G-04_Shell",
+      "view_anchor_node": "ViewAnchor_G-04"
+    },
+    {
+      "id": "G-05",
+      "row": "G",
+      "number": 5,
+      "position": [
+        -1.18,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        -1.18,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.0648341,
+        -0.99778575,
+        0.01483492
+      ],
+      "selectable_node": "Seat_G-05_Selectable",
+      "shell_node": "Seat_G-05_Shell",
+      "view_anchor_node": "ViewAnchor_G-05"
+    },
+    {
+      "id": "G-06",
+      "row": "G",
+      "number": 6,
+      "position": [
+        0.0,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        0.0,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        0.0,
+        -0.99988949,
+        0.0148662
+      ],
+      "selectable_node": "Seat_G-06_Selectable",
+      "shell_node": "Seat_G-06_Shell",
+      "view_anchor_node": "ViewAnchor_G-06"
+    },
+    {
+      "id": "G-07",
+      "row": "G",
+      "number": 7,
+      "position": [
+        1.18,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        1.18,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        -0.0648341,
+        -0.99778575,
+        0.01483492
+      ],
+      "selectable_node": "Seat_G-07_Selectable",
+      "shell_node": "Seat_G-07_Shell",
+      "view_anchor_node": "ViewAnchor_G-07"
+    },
+    {
+      "id": "G-08",
+      "row": "G",
+      "number": 8,
+      "position": [
+        3.51,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        3.51,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        -0.18974952,
+        -0.98172408,
+        0.01459612
+      ],
+      "selectable_node": "Seat_G-08_Selectable",
+      "shell_node": "Seat_G-08_Shell",
+      "view_anchor_node": "ViewAnchor_G-08"
+    },
+    {
+      "id": "G-09",
+      "row": "G",
+      "number": 9,
+      "position": [
+        4.69,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        4.69,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        -0.2500295,
+        -0.96813124,
+        0.01439402
+      ],
+      "selectable_node": "Seat_G-09_Selectable",
+      "shell_node": "Seat_G-09_Shell",
+      "view_anchor_node": "ViewAnchor_G-09"
+    },
+    {
+      "id": "G-10",
+      "row": "G",
+      "number": 10,
+      "position": [
+        5.87,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        5.87,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        -0.30753839,
+        -0.95143056,
+        0.01414572
+      ],
+      "selectable_node": "Seat_G-10_Selectable",
+      "shell_node": "Seat_G-10_Shell",
+      "view_anchor_node": "ViewAnchor_G-10"
+    },
+    {
+      "id": "G-11",
+      "row": "G",
+      "number": 11,
+      "position": [
+        7.05,
+        16.9,
+        2.26
+      ],
+      "view_position": [
+        7.05,
+        16.78,
+        3.98
+      ],
+      "view_direction": [
+        -0.36186647,
+        -0.93212694,
+        0.01385872
+      ],
+      "selectable_node": "Seat_G-11_Selectable",
+      "shell_node": "Seat_G-11_Shell",
+      "view_anchor_node": "ViewAnchor_G-11"
+    },
+    {
+      "id": "H-01",
+      "row": "H",
+      "number": 1,
+      "position": [
+        -7.05,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        -7.05,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.33378488,
+        -0.94264632,
+        -0.00236728
+      ],
+      "selectable_node": "Seat_H-01_Selectable",
+      "shell_node": "Seat_H-01_Shell",
+      "view_anchor_node": "ViewAnchor_H-01"
+    },
+    {
+      "id": "H-02",
+      "row": "H",
+      "number": 2,
+      "position": [
+        -5.87,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        -5.87,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.28279144,
+        -0.95917845,
+        -0.00240879
+      ],
+      "selectable_node": "Seat_H-02_Selectable",
+      "shell_node": "Seat_H-02_Shell",
+      "view_anchor_node": "ViewAnchor_H-02"
+    },
+    {
+      "id": "H-03",
+      "row": "H",
+      "number": 3,
+      "position": [
+        -4.69,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        -4.69,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.22928387,
+        -0.97335649,
+        -0.0024444
+      ],
+      "selectable_node": "Seat_H-03_Selectable",
+      "shell_node": "Seat_H-03_Shell",
+      "view_anchor_node": "ViewAnchor_H-03"
+    },
+    {
+      "id": "H-04",
+      "row": "H",
+      "number": 4,
+      "position": [
+        -3.51,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        -3.51,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.1736155,
+        -0.98481041,
+        -0.00247316
+      ],
+      "selectable_node": "Seat_H-04_Selectable",
+      "shell_node": "Seat_H-04_Shell",
+      "view_anchor_node": "ViewAnchor_H-04"
+    },
+    {
+      "id": "H-05",
+      "row": "H",
+      "number": 5,
+      "position": [
+        -1.18,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        -1.18,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.0591627,
+        -0.99824518,
+        -0.0025069
+      ],
+      "selectable_node": "Seat_H-05_Selectable",
+      "shell_node": "Seat_H-05_Shell",
+      "view_anchor_node": "ViewAnchor_H-05"
+    },
+    {
+      "id": "H-06",
+      "row": "H",
+      "number": 6,
+      "position": [
+        0.0,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        0.0,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        0.0,
+        -0.99999684,
+        -0.0025113
+      ],
+      "selectable_node": "Seat_H-06_Selectable",
+      "shell_node": "Seat_H-06_Shell",
+      "view_anchor_node": "ViewAnchor_H-06"
+    },
+    {
+      "id": "H-07",
+      "row": "H",
+      "number": 7,
+      "position": [
+        1.18,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        1.18,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        -0.0591627,
+        -0.99824518,
+        -0.0025069
+      ],
+      "selectable_node": "Seat_H-07_Selectable",
+      "shell_node": "Seat_H-07_Shell",
+      "view_anchor_node": "ViewAnchor_H-07"
+    },
+    {
+      "id": "H-08",
+      "row": "H",
+      "number": 8,
+      "position": [
+        3.51,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        3.51,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        -0.1736155,
+        -0.98481041,
+        -0.00247316
+      ],
+      "selectable_node": "Seat_H-08_Selectable",
+      "shell_node": "Seat_H-08_Shell",
+      "view_anchor_node": "ViewAnchor_H-08"
+    },
+    {
+      "id": "H-09",
+      "row": "H",
+      "number": 9,
+      "position": [
+        4.69,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        4.69,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        -0.22928387,
+        -0.97335649,
+        -0.0024444
+      ],
+      "selectable_node": "Seat_H-09_Selectable",
+      "shell_node": "Seat_H-09_Shell",
+      "view_anchor_node": "ViewAnchor_H-09"
+    },
+    {
+      "id": "H-10",
+      "row": "H",
+      "number": 10,
+      "position": [
+        5.87,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        5.87,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        -0.28279144,
+        -0.95917845,
+        -0.00240879
+      ],
+      "selectable_node": "Seat_H-10_Selectable",
+      "shell_node": "Seat_H-10_Shell",
+      "view_anchor_node": "ViewAnchor_H-10"
+    },
+    {
+      "id": "H-11",
+      "row": "H",
+      "number": 11,
+      "position": [
+        7.05,
+        18.65,
+        2.58
+      ],
+      "view_position": [
+        7.05,
+        18.53,
+        4.3
+      ],
+      "view_direction": [
+        -0.33378488,
+        -0.94264632,
+        -0.00236728
+      ],
+      "selectable_node": "Seat_H-11_Selectable",
+      "shell_node": "Seat_H-11_Shell",
+      "view_anchor_node": "ViewAnchor_H-11"
+    },
+    {
+      "id": "I-01",
+      "row": "I",
+      "number": 1,
+      "position": [
+        -7.05,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        -7.05,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.30946216,
+        -0.95077306,
+        -0.01624127
+      ],
+      "selectable_node": "Seat_I-01_Selectable",
+      "shell_node": "Seat_I-01_Shell",
+      "view_anchor_node": "ViewAnchor_I-01"
+    },
+    {
+      "id": "I-02",
+      "row": "I",
+      "number": 2,
+      "position": [
+        -5.87,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        -5.87,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.26153558,
+        -0.96505302,
+        -0.0164852
+      ],
+      "selectable_node": "Seat_I-02_Selectable",
+      "shell_node": "Seat_I-02_Shell",
+      "view_anchor_node": "ViewAnchor_I-02"
+    },
+    {
+      "id": "I-03",
+      "row": "I",
+      "number": 3,
+      "position": [
+        -4.69,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        -4.69,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.21159457,
+        -0.97721499,
+        -0.01669296
+      ],
+      "selectable_node": "Seat_I-03_Selectable",
+      "shell_node": "Seat_I-03_Shell",
+      "view_anchor_node": "ViewAnchor_I-03"
+    },
+    {
+      "id": "I-04",
+      "row": "I",
+      "number": 4,
+      "position": [
+        -3.51,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        -3.51,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.15994041,
+        -0.9869827,
+        -0.01685981
+      ],
+      "selectable_node": "Seat_I-04_Selectable",
+      "shell_node": "Seat_I-04_Shell",
+      "view_anchor_node": "ViewAnchor_I-04"
+    },
+    {
+      "id": "I-05",
+      "row": "I",
+      "number": 5,
+      "position": [
+        -1.18,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        -1.18,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.05438972,
+        -0.9983741,
+        -0.0170544
+      ],
+      "selectable_node": "Seat_I-05_Selectable",
+      "shell_node": "Seat_I-05_Shell",
+      "view_anchor_node": "ViewAnchor_I-05"
+    },
+    {
+      "id": "I-06",
+      "row": "I",
+      "number": 6,
+      "position": [
+        0.0,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        0.0,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        0.0,
+        -0.99985409,
+        -0.01707968
+      ],
+      "selectable_node": "Seat_I-06_Selectable",
+      "shell_node": "Seat_I-06_Shell",
+      "view_anchor_node": "ViewAnchor_I-06"
+    },
+    {
+      "id": "I-07",
+      "row": "I",
+      "number": 7,
+      "position": [
+        1.18,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        1.18,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        -0.05438972,
+        -0.9983741,
+        -0.0170544
+      ],
+      "selectable_node": "Seat_I-07_Selectable",
+      "shell_node": "Seat_I-07_Shell",
+      "view_anchor_node": "ViewAnchor_I-07"
+    },
+    {
+      "id": "I-08",
+      "row": "I",
+      "number": 8,
+      "position": [
+        3.51,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        3.51,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        -0.15994041,
+        -0.9869827,
+        -0.01685981
+      ],
+      "selectable_node": "Seat_I-08_Selectable",
+      "shell_node": "Seat_I-08_Shell",
+      "view_anchor_node": "ViewAnchor_I-08"
+    },
+    {
+      "id": "I-09",
+      "row": "I",
+      "number": 9,
+      "position": [
+        4.69,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        4.69,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        -0.21159457,
+        -0.97721499,
+        -0.01669296
+      ],
+      "selectable_node": "Seat_I-09_Selectable",
+      "shell_node": "Seat_I-09_Shell",
+      "view_anchor_node": "ViewAnchor_I-09"
+    },
+    {
+      "id": "I-10",
+      "row": "I",
+      "number": 10,
+      "position": [
+        5.87,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        5.87,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        -0.26153558,
+        -0.96505302,
+        -0.0164852
+      ],
+      "selectable_node": "Seat_I-10_Selectable",
+      "shell_node": "Seat_I-10_Shell",
+      "view_anchor_node": "ViewAnchor_I-10"
+    },
+    {
+      "id": "I-11",
+      "row": "I",
+      "number": 11,
+      "position": [
+        7.05,
+        20.4,
+        2.9
+      ],
+      "view_position": [
+        7.05,
+        20.28,
+        4.62
+      ],
+      "view_direction": [
+        -0.30946216,
+        -0.95077306,
+        -0.01624127
+      ],
+      "selectable_node": "Seat_I-11_Selectable",
+      "shell_node": "Seat_I-11_Shell",
+      "view_anchor_node": "ViewAnchor_I-11"
+    },
+    {
+      "id": "J-01",
+      "row": "J",
+      "number": 1,
+      "position": [
+        -7.05,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        -7.05,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.28824612,
+        -0.95714062,
+        -0.02821132
+      ],
+      "selectable_node": "Seat_J-01_Selectable",
+      "shell_node": "Seat_J-01_Shell",
+      "view_anchor_node": "ViewAnchor_J-01"
+    },
+    {
+      "id": "J-02",
+      "row": "J",
+      "number": 2,
+      "position": [
+        -5.87,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        -5.87,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.24311867,
+        -0.96957552,
+        -0.02857784
+      ],
+      "selectable_node": "Seat_J-02_Selectable",
+      "shell_node": "Seat_J-02_Shell",
+      "view_anchor_node": "ViewAnchor_J-02"
+    },
+    {
+      "id": "J-03",
+      "row": "J",
+      "number": 3,
+      "position": [
+        -4.69,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        -4.69,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.19635633,
+        -0.98010695,
+        -0.02888825
+      ],
+      "selectable_node": "Seat_J-03_Selectable",
+      "shell_node": "Seat_J-03_Shell",
+      "view_anchor_node": "ViewAnchor_J-03"
+    },
+    {
+      "id": "J-04",
+      "row": "J",
+      "number": 4,
+      "position": [
+        -3.51,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        -3.51,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.14821553,
+        -0.98852581,
+        -0.02913639
+      ],
+      "selectable_node": "Seat_J-04_Selectable",
+      "shell_node": "Seat_J-04_Shell",
+      "view_anchor_node": "ViewAnchor_J-04"
+    },
+    {
+      "id": "J-05",
+      "row": "J",
+      "number": 5,
+      "position": [
+        -1.18,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        -1.18,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.0503201,
+        -0.99829954,
+        -0.02942447
+      ],
+      "selectable_node": "Seat_J-05_Selectable",
+      "shell_node": "Seat_J-05_Shell",
+      "view_anchor_node": "ViewAnchor_J-05"
+    },
+    {
+      "id": "J-06",
+      "row": "J",
+      "number": 6,
+      "position": [
+        0.0,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        0.0,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        0.0,
+        -0.9995659,
+        -0.02946179
+      ],
+      "selectable_node": "Seat_J-06_Selectable",
+      "shell_node": "Seat_J-06_Shell",
+      "view_anchor_node": "ViewAnchor_J-06"
+    },
+    {
+      "id": "J-07",
+      "row": "J",
+      "number": 7,
+      "position": [
+        1.18,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        1.18,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        -0.0503201,
+        -0.99829954,
+        -0.02942447
+      ],
+      "selectable_node": "Seat_J-07_Selectable",
+      "shell_node": "Seat_J-07_Shell",
+      "view_anchor_node": "ViewAnchor_J-07"
+    },
+    {
+      "id": "J-08",
+      "row": "J",
+      "number": 8,
+      "position": [
+        3.51,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        3.51,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        -0.14821553,
+        -0.98852581,
+        -0.02913639
+      ],
+      "selectable_node": "Seat_J-08_Selectable",
+      "shell_node": "Seat_J-08_Shell",
+      "view_anchor_node": "ViewAnchor_J-08"
+    },
+    {
+      "id": "J-09",
+      "row": "J",
+      "number": 9,
+      "position": [
+        4.69,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        4.69,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        -0.19635633,
+        -0.98010695,
+        -0.02888825
+      ],
+      "selectable_node": "Seat_J-09_Selectable",
+      "shell_node": "Seat_J-09_Shell",
+      "view_anchor_node": "ViewAnchor_J-09"
+    },
+    {
+      "id": "J-10",
+      "row": "J",
+      "number": 10,
+      "position": [
+        5.87,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        5.87,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        -0.24311867,
+        -0.96957552,
+        -0.02857784
+      ],
+      "selectable_node": "Seat_J-10_Selectable",
+      "shell_node": "Seat_J-10_Shell",
+      "view_anchor_node": "ViewAnchor_J-10"
+    },
+    {
+      "id": "J-11",
+      "row": "J",
+      "number": 11,
+      "position": [
+        7.05,
+        22.15,
+        3.22
+      ],
+      "view_position": [
+        7.05,
+        22.03,
+        4.94
+      ],
+      "view_direction": [
+        -0.28824612,
+        -0.95714062,
+        -0.02821132
+      ],
+      "selectable_node": "Seat_J-11_Selectable",
+      "shell_node": "Seat_J-11_Shell",
+      "view_anchor_node": "ViewAnchor_J-11"
+    }
+  ]
+}
