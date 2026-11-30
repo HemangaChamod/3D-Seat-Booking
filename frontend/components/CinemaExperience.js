@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Component, useCallback, useEffect, useMemo, useState } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatLkr, getColomboDates, INITIAL_BOOKED_SEATS, MOVIES } from "@/lib/movies";
 
 const AuditoriumScene = dynamic(() => import("./AuditoriumScene"), {
@@ -32,6 +32,20 @@ function SceneFallback({ title, detail, error = false }) {
       <span>{error ? "!" : "3D"}</span>
       <strong>{title}</strong>
       <p>{detail}</p>
+    </div>
+  );
+}
+
+function SceneLoader() {
+  return (
+    <div className="scene-loader" role="status" aria-live="polite" aria-label="Loading the 3D auditorium">
+      <div className="scene-loader__mark" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <strong>Preparing the auditorium</strong>
+      <p>Loading seats, lighting and the cinema screen…</p>
     </div>
   );
 }
@@ -179,24 +193,81 @@ function getScreenTransform(points, width = 1260, height = 480) {
 }
 
 function TrailerPlayer({ movie, projection }) {
-  const trailerUrl = `https://www.youtube-nocookie.com/embed/${movie.trailerId}?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1`;
+  const trailerUrl = `https://www.youtube-nocookie.com/embed/${movie.trailerId}?autoplay=1&controls=0&rel=0&playsinline=1&modestbranding=1`;
   const transform = useMemo(() => getScreenTransform(projection?.points), [projection]);
   const isVisible = Boolean(projection?.visible && transform);
 
   return (
-    <iframe
-      key={movie.trailerId}
+    <div
       className="trailer-screen"
       style={{
         transform: transform || "matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)",
         visibility: isVisible ? "visible" : "hidden",
       }}
-      src={trailerUrl}
-      title={`${movie.title} official trailer`}
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-    />
+    >
+      <iframe
+        key={movie.trailerId}
+        src={trailerUrl}
+        title={`${movie.title} official trailer`}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
+const MOVEMENT_BUTTONS = [
+  { key: "ArrowUp", label: "Move forward", symbol: "↑", className: "movement-pad__up" },
+  { key: "ArrowLeft", label: "Move left", symbol: "←", className: "movement-pad__left" },
+  { key: "ArrowDown", label: "Move backward", symbol: "↓", className: "movement-pad__down" },
+  { key: "ArrowRight", label: "Move right", symbol: "→", className: "movement-pad__right" },
+];
+
+function MovementGuide({ disabled = false }) {
+  const activeKeys = useRef(new Set());
+
+  const sendKey = useCallback((key, pressed) => {
+    if (pressed) activeKeys.current.add(key);
+    else activeKeys.current.delete(key);
+    window.dispatchEvent(new KeyboardEvent(pressed ? "keydown" : "keyup", { key, bubbles: true }));
+  }, []);
+
+  useEffect(() => () => {
+    activeKeys.current.forEach((key) => sendKey(key, false));
+  }, [sendKey]);
+
+  return (
+    <div className="movement-controls" aria-label="Auditorium movement controls">
+      <div className="movement-pad" aria-label="Move around the auditorium">
+        {MOVEMENT_BUTTONS.map((button) => (
+          <button
+            type="button"
+            className={button.className}
+            key={button.key}
+            disabled={disabled}
+            aria-label={button.label}
+            onContextMenu={(event) => event.preventDefault()}
+            onPointerDown={(event) => {
+              event.preventDefault();
+              event.currentTarget.setPointerCapture?.(event.pointerId);
+              sendKey(button.key, true);
+            }}
+            onPointerUp={() => sendKey(button.key, false)}
+            onPointerCancel={() => sendKey(button.key, false)}
+            onPointerLeave={() => {
+              if (activeKeys.current.has(button.key)) sendKey(button.key, false);
+            }}
+          >
+            {button.symbol}
+          </button>
+        ))}
+      </div>
+      <p className="navigation-hint">
+        <span className="navigation-hint__desktop"><kbd>Arrow keys</kbd> to move · </span>
+        Drag to look around · <span className="navigation-hint__desktop">Click</span><span className="navigation-hint__mobile">Tap</span> a seat to select
+      </p>
+    </div>
   );
 }
 
@@ -322,8 +393,10 @@ export default function CinemaExperience() {
   const [cameraAction, setCameraAction] = useState({ type: "overview", nonce: 0 });
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [screenProjection, setScreenProjection] = useState(null);
+  const [sceneReady, setSceneReady] = useState(false);
 
   const movie = MOVIES.find((candidate) => candidate.id === selectedMovieId) || MOVIES[0];
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
 
   const bookedSeats = useMemo(() => {
     const dateOffset = dates.findIndex((date) => date.id === selectedDate);
@@ -380,6 +453,18 @@ export default function CinemaExperience() {
     setCameraAction((current) => ({ type: mode, nonce: current.nonce + 1 }));
   }
 
+  function toggleTrailer() {
+    if (trailerOpen) {
+      setTrailerOpen(false);
+      return;
+    }
+    setScreenProjection(null);
+    selectCamera("screen");
+    setTrailerOpen(true);
+  }
+
+  const sceneLoading = !manifestError && webGlAvailable && (!manifest || !sceneReady);
+
   return (
     <main className="cinema-app">
       <section className="auditorium-stage" aria-label="Interactive 3D auditorium">
@@ -397,7 +482,8 @@ export default function CinemaExperience() {
                 onToggleSeat={toggleSeat}
                 movie={movie}
                 cameraAction={cameraAction}
-                onScreenProjection={setScreenProjection}
+                onScreenProjection={trailerOpen ? setScreenProjection : null}
+                onReady={handleSceneReady}
               />
             </ViewerErrorBoundary>
           ) : (
@@ -405,12 +491,15 @@ export default function CinemaExperience() {
           )}
         </div>
 
+        {sceneLoading && <SceneLoader />}
+
         <CameraMenu selectedCamera={cameraMode} onSelect={selectCamera} />
+        <MovementGuide disabled={sceneLoading || Boolean(manifestError)} />
         {trailerOpen && <TrailerPlayer movie={movie} projection={screenProjection} />}
         <button
           type="button"
           className="trailer-play-button"
-          onClick={() => setTrailerOpen((current) => !current)}
+          onClick={toggleTrailer}
           aria-pressed={trailerOpen}
         >
           <span aria-hidden="true">{trailerOpen ? "■" : "▶"}</span>

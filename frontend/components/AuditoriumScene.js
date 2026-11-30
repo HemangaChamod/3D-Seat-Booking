@@ -11,7 +11,7 @@ import {
   LinearFilter,
   MeshBasicMaterial,
   Object3D,
-  PCFSoftShadowMap,
+  PCFShadowMap,
   SRGBColorSpace,
   TOUCH,
   Vector3,
@@ -47,9 +47,9 @@ const CAMERA_PRESETS = {
   },
 };
 const STATE_COLORS = {
-  available: new Color("#08783c"),
-  selected: new Color("#174fa8"),
-  booked: new Color("#a91220"),
+  available: new Color("#971b2f"),
+  selected: new Color("#d3a34f"),
+  booked: new Color("#3c3437"),
 };
 
 function blenderToThree(vector) {
@@ -189,7 +189,7 @@ function prepareSeatMaterials(scene, manifest) {
   return seatMeshes;
 }
 
-function AuditoriumModel({ manifest, selectedSeats, bookedSeats, onToggleSeat, movie }) {
+function AuditoriumModel({ manifest, selectedSeats, bookedSeats, onToggleSeat, movie, onReady }) {
   const { scene } = useGLTF(MODEL_URL);
   const [hoveredSeat, setHoveredSeat] = useState(null);
   useCursor(Boolean(hoveredSeat), "pointer", "auto");
@@ -220,6 +220,17 @@ function AuditoriumModel({ manifest, selectedSeats, bookedSeats, onToggleSeat, m
     });
     return { scene: clonedScene, seatMeshes: prepareSeatMaterials(clonedScene, manifest) };
   }, [scene, manifest]);
+
+  useEffect(() => {
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => onReady?.());
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [onReady, prepared]);
 
   useEffect(() => {
     for (const seat of manifest.seats) {
@@ -392,9 +403,9 @@ function AimedSpotLight({ target, castShadow = false, ...props }) {
   );
 }
 
-function SceneLighting() {
-  const ceilingRows = [5.5, 10, 14.5, 19, 23];
-  const wallRows = [4.6, 10, 15.4, 20.8];
+function SceneLighting({ lowPower = false }) {
+  const ceilingRows = lowPower ? [5.5, 12, 19.5] : [5.5, 10, 14.5, 19, 23];
+  const wallRows = lowPower ? [6, 15, 21] : [4.6, 10, 15.4, 20.8];
 
   return (
     <>
@@ -423,7 +434,7 @@ function SceneLighting() {
           angle={0.86}
           penumbra={0.82}
           color="#ffb26e"
-          castShadow={index === 2}
+          castShadow={!lowPower && index === 2}
         />
       ))}
 
@@ -464,24 +475,42 @@ export class SceneErrorBoundary extends Component {
   }
 }
 
+function useCompactRendering() {
+  const [compact, setCompact] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 900px), (pointer: coarse)").matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px), (pointer: coarse)");
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
+
+  return compact;
+}
+
 export default function AuditoriumScene(props) {
+  const compactRendering = useCompactRendering();
+
   return (
     <Canvas
       camera={{ position: START_POSITION.toArray(), fov: 52, near: 0.08, far: 80 }}
-      dpr={[1, 2]}
-      shadows
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      dpr={compactRendering ? [1, 1.25] : [1, 1.75]}
+      shadows={!compactRendering}
+      gl={{ antialias: !compactRendering, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.outputColorSpace = SRGBColorSpace;
         gl.toneMapping = AgXToneMapping;
         gl.toneMappingExposure = 1.1;
-        gl.shadowMap.enabled = true;
-        gl.shadowMap.type = PCFSoftShadowMap;
+        gl.shadowMap.enabled = !compactRendering;
+        gl.shadowMap.type = PCFShadowMap;
       }}
     >
       <color attach="background" args={["#09090b"]} />
       <fog attach="fog" args={["#09090b", 38, 76]} />
-      <SceneLighting />
+      <SceneLighting lowPower={compactRendering} />
       <Suspense fallback={null}>
         <AuditoriumModel {...props} />
       </Suspense>

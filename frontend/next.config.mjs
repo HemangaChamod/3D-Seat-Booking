@@ -2,7 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ["host.docker.internal"],
-  devIndicators: false
+  devIndicators: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
